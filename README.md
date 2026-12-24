@@ -16,53 +16,75 @@
 
 ## 快速开始
 
-若要开始使用 Modular 平台并通过 MAX 框架部署模型，请参阅
-[MAX 快速入门指南](https://max.modular.com/get-started)。
-
-若要开始使用 Mojo 语言，请参阅
+想在自己的项目中使用 MAX 与 Mojo？请参阅
+[MAX 快速入门指南](https://max.modular.com/get-started) 与
 [Mojo 快速入门指南](https://mojolang.org/docs/manual/quickstart/)。
+
+想试用 MAX 或 Mojo 的新功能？可以直接在本仓库中开发：
+
+- 用 `mojo` 运行文件：
+
+  ```bash
+  ./bazelw run //Mojo:mojo -- Mojo/examples/hello.mojo
+  ```
+
+- 用 `max` 调用模型生成文本（需要
+  [兼容的 GPU](https://max.modular.com/system-requirements/#gpu-compatibility)）：
+
+  ```bash
+  ./bazelw run //max/python/max/_entrypoints:pipelines -- generate \
+    --model Qwen/Qwen3.5-0.8B --max-batch-size 1 --max-length 8000 \
+    --prompt "The sky is blue because"
+  ```
 
 ## 关于本仓库
 
-我们正在持续将 Modular 平台的更多部分开源，你可以在这里找到全部内容。
+我们正在持续将 Modular 平台的更多部分开源。
 
-主要组件包括：
+目前可获取源码的主要组件包括：
 
-- Mojo 编译器：[/KGEN](https://github.com/modular/modular/tree/main/KGEN)
-- Mojo 标准库：[/mojo/stdlib](https://github.com/modular/modular/tree/main/mojo/stdlib)
-- MAX 加速库：[/max/kernels](https://github.com/modular/modular/tree/main/max/kernels)
-- MAX 推理服务：[/max/python/max/serve](https://github.com/modular/modular/tree/main/max/python/max/serve)
-  （兼容 OpenAI 的接口端点）
+- Mojo 编译器：[/Mojo](https://github.com/modular/modular/tree/main/Mojo)（自
+  2026 年 8 月起）
+- Mojo 标准库：
+  [/Mojo/stdlib](https://github.com/modular/modular/tree/main/Mojo/stdlib)（自
+  2024 年 3 月起）
+- MAX GPU 编程抽象：[/max/mojo/max/gpu](https://github.com/modular/modular/tree/main/max/mojo/max/gpu)（用
+  Mojo 编写 GPU 程序，自 2025 年 5 月起）
+- MAX 加速库：[/max/kernels](https://github.com/modular/modular/tree/main/max/kernels)（Mojo
+  计算内核，自 2025 年 5 月起）
+- MAX 图编译器：[/GraphCompiler](https://github.com/modular/modular/tree/main/GraphCompiler)
+- MAX 运行时：[/MLRT](https://github.com/modular/modular/tree/main/MLRT)
+- MAX 驱动：[/max/driver](https://github.com/modular/modular/tree/main/max/driver)
+- MAX AI 框架：[/max/python/max](https://github.com/modular/modular/tree/main/max/python/max)（用
+  Python 编写模型，自 2025 年 11 月起）
 - MAX 模型流水线：[/max/python/max/pipelines](https://github.com/modular/modular/tree/main/max/python/max/pipelines)
-  （基于 Python 的计算图）
-- 代码示例：[/max/examples](https://github.com/modular/modular/tree/main/max/examples) +
-  [/mojo/examples](https://github.com/modular/modular/tree/main/mojo/examples)
+  （基于该框架构建的模型，自 2025 年 5 月起）
+- MAX 推理服务：[/max/python/max/serve](https://github.com/modular/modular/tree/main/max/python/max/serve)
+  （兼容 OpenAI 的接口端点，自 2025 年 5 月起）
+- 代码示例：[/max/examples](https://github.com/modular/modular/tree/main/max/examples) 与
+  [/Mojo/examples](https://github.com/modular/modular/tree/main/Mojo/examples)
 
 ## 参与贡献
 
-我们接受对 [Mojo 标准库](https://github.com/modular/modular/tree/main/mojo)、[MAX
-加速库](https://github.com/modular/modular/tree/main/max/kernels)、[MAX 模型
-架构](https://github.com/modular/modular/tree/main/max/python/max/pipelines/architectures)、代码示例、Mojo
-文档等的贡献。目前我们暂不接收对 Mojo 编译器的贡献。
-
-首先，请阅读 [贡献指南](https://github.com/modular/modular/blob/main/CONTRIBUTING.md)，然后参考
-以下关于如何在仓库中开发的文档：
-
-- [`/max/docs`](https://github.com/modular/modular/tree/main/max/docs)：面向在 MAX 框架代码库中
-  开发的开发者文档。
-- [`/mojo/stdlib/docs`](https://github.com/modular/modular/tree/main/mojo/stdlib/docs)：面向在
-  Mojo 标准库中开发的开发者文档。
+我们同时接受对 Mojo（[Mojo 贡献指南](https://mojolang.org/community/contributing/)）
+与 MAX（[MAX 贡献指南](https://github.com/modular/modular/blob/main/max/docs/contributing/README.md)）
+的贡献。关于不同领域接受哪些改动，请参阅
+[Mojo 贡献领域](https://mojolang.org/community/contributing/contribution-areas/)
+与 [MAX 贡献领域](https://github.com/modular/modular/blob/main/max/docs/contributing/contribution-areas.md)。
 
 我们也欢迎你提交 Bug 报告。如果你发现了 Bug，请[在此提交
 issue](https://github.com/modular/modular/issues/new/choose)。
 
 ## 许可证
 
-本仓库及其贡献内容基于 Apache License v2.0（附加 LLVM 例外条款）授权。
-详见 [LICENSE](https://github.com/modular/modular/blob/main/LICENSE)。
+Mojo 及其贡献内容基于 Apache License v2.0（附加 LLVM 例外条款）授权。
+详见
+[Licenses/APACHE_LICENSE](https://github.com/modular/modular/blob/main/Licenses/APACHE_LICENSE)。
 
-MAX 的使用与分发基于
-[Modular 社区许可证](https://www.modular.com/legal/community) 授权。
+MAX 的部分源码及其二进制分发包基于
+[Licenses/MAX_LICENSE](https://github.com/modular/modular/blob/main/Licenses/MAX_LICENSE)
+授权，其余源码基于 Apache License v2.0（附加 LLVM 例外条款）授权。详见
+[Licenses/APACHE_LICENSE](https://github.com/modular/modular/blob/main/Licenses/APACHE_LICENSE)。
 
 ### 第三方许可证
 
@@ -71,19 +93,7 @@ MAX 的使用与分发基于
 
 ## 社区与活动
 
-从社区成员那里获取帮助、收听社区会议，或加入本地线下聚会。
-
-| 渠道               | 链接                                            |
-|-----------------------|-------------------------------------------------|
-| 💬 Discord            | [discord.gg/modular][discord]                   |
-| 💬 论坛              | [forum.modular.com][forum]                      |
-| 📅 聚会小组       | [meetup.com/modular-meetup-group][meetup-group] |
-| 🎦 社区会议 | [即将到来的社区通话][public-com-meet-doc] |
-| 📺 YouTube            | [youtube.com/@modularinc][youtube]              |
-
-**即将举行的活动** 将发布在我们的 [Meetup 页面][meetup-group] 和
-[Discord][discord] 上。社区会议的录像将发布在我们的
-[YouTube][youtube] 上。
+参与方式有很多，详情请参阅 [Modular 社区页面][community]。
 
 ## 感谢我们的贡献者
 
@@ -100,8 +110,4 @@ MAX 的使用与分发基于
 [Mojo 文档]: https://mojolang.org/docs/
 
 <!-- Community & Events links -->
-[discord]: https://discord.gg/modular
-[forum]: https://forum.modular.com/
-[meetup-group]: https://www.meetup.com/modular-meetup-group/
-[youtube]: https://www.youtube.com/@modularinc
-[public-com-meet-doc]: https://modul.ar/community-meeting-doc
+[community]: https://www.modular.com/open-source/community

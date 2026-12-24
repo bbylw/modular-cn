@@ -7,6 +7,132 @@ const NAV = [
   { label: "社区", href: "#community" },
 ];
 
+const COMPONENTS = [
+  {
+    tag: "/Mojo",
+    title: "Mojo 编译器",
+    desc: "基于 MLIR 的编译器基础设施，2026 年 8 月起开放源码。",
+    href: "https://github.com/modular/modular/tree/main/Mojo",
+    accent: "from-[#ff3b30]/20 to-transparent",
+    dot: "bg-[#ff3b30]",
+  },
+  {
+    tag: "/Mojo/stdlib",
+    title: "Mojo 标准库",
+    desc: "集合、算法、SIMD、并行原语等，开箱即用的高性能标准库。",
+    href: "https://github.com/modular/modular/tree/main/Mojo/stdlib",
+    accent: "from-[#ff6b35]/20 to-transparent",
+    dot: "bg-[#ff6b35]",
+  },
+  {
+    tag: "/max/mojo/max/gpu",
+    title: "MAX GPU 编程",
+    desc: "用 Mojo 直接编写 GPU 程序的高层抽象，2025 年 5 月起开放源码。",
+    href: "https://github.com/modular/modular/tree/main/max/mojo/max/gpu",
+    accent: "from-[#00d9ff]/20 to-transparent",
+    dot: "bg-[#00d9ff]",
+  },
+  {
+    tag: "/max/kernels",
+    title: "MAX 加速库",
+    desc: "为 AI 计算优化的 Mojo 计算内核，支撑推理与训练的高吞吐执行。",
+    href: "https://github.com/modular/modular/tree/main/max/kernels",
+    accent: "from-[#7c3aed]/20 to-transparent",
+    dot: "bg-[#7c3aed]",
+  },
+  {
+    tag: "/GraphCompiler",
+    title: "MAX 图编译器",
+    desc: "把模型计算图编译为高效执行计划，完成算子融合与内存规划。",
+    href: "https://github.com/modular/modular/tree/main/GraphCompiler",
+    accent: "from-emerald-400/20 to-transparent",
+    dot: "bg-emerald-400",
+  },
+  {
+    tag: "/MLRT",
+    title: "MAX 运行时",
+    desc: "面向异构硬件的低延迟运行时，负责执行图编译器产出的计划。",
+    href: "https://github.com/modular/modular/tree/main/MLRT",
+    accent: "from-sky-400/20 to-transparent",
+    dot: "bg-sky-400",
+  },
+  {
+    tag: "/max/driver",
+    title: "MAX 驱动",
+    desc: "统一管理设备与内核调度，屏蔽不同加速硬件的差异。",
+    href: "https://github.com/modular/modular/tree/main/max/driver",
+    accent: "from-indigo-400/20 to-transparent",
+    dot: "bg-indigo-400",
+  },
+  {
+    tag: "/max/python/max",
+    title: "MAX AI 框架",
+    desc: "用 Python 编写模型，2025 年 11 月起开放源码。",
+    href: "https://github.com/modular/modular/tree/main/max/python/max",
+    accent: "from-amber-400/20 to-transparent",
+    dot: "bg-amber-400",
+  },
+  {
+    tag: "/max/python/max/serve",
+    title: "MAX 推理服务",
+    desc: "兼容 OpenAI 的接口端点，轻松将模型暴露为生产级服务。",
+    href: "https://github.com/modular/modular/tree/main/max/python/max/serve",
+    accent: "from-teal-400/20 to-transparent",
+    dot: "bg-teal-400",
+  },
+];
+
+const COMMUNITY = [
+  {
+    title: "社区页面",
+    desc: "社区渠道、活动与资源的总入口",
+    href: "https://www.modular.com/open-source/community",
+    cta: "打开社区页面",
+    color: "bg-white text-zinc-900",
+    icon: "🌐",
+  },
+  {
+    title: "Discord",
+    desc: "实时讨论、求助与分享",
+    href: "https://discord.gg/modular",
+    cta: "加入 Discord",
+    color: "bg-[#5865F2] text-white",
+    icon: "💬",
+  },
+  {
+    title: "论坛",
+    desc: "深度话题与长文讨论",
+    href: "https://forum.modular.com/",
+    cta: "访问论坛",
+    color: "bg-zinc-800 text-white",
+    icon: "💬",
+  },
+  {
+    title: "聚会小组",
+    desc: "线下 Meetup，与同城开发者见面",
+    href: "https://www.meetup.com/modular-meetup-group/",
+    cta: "查看聚会",
+    color: "bg-[#ff3b30] text-white",
+    icon: "📅",
+  },
+  {
+    title: "社区会议",
+    desc: "定期社区通话，了解路线图",
+    href: "https://modul.ar/community-meeting-doc",
+    cta: "社区通话文档",
+    color: "bg-[#7c3aed] text-white",
+    icon: "🎦",
+  },
+  {
+    title: "YouTube",
+    desc: "会议录像、教程与发布会",
+    href: "https://www.youtube.com/@modularinc",
+    cta: "订阅频道",
+    color: "bg-[#ff0000] text-white",
+    icon: "📺",
+  },
+];
+
 export default function App() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -22,8 +148,8 @@ export default function App() {
       <div className="relative z-50 w-full bg-[#ff3b30] text-white text-[12px] sm:text-[13px] font-medium">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 py-2 flex items-center justify-center gap-2 text-center">
           <span className="hidden sm:inline-flex items-center gap-1.5 bg-white text-[#ff3b30] px-2 py-0.5 rounded-full text-[11px] font-black tracking-widest">NEW</span>
-          <span>MAX 社区许可证已更新 · Mojo 标准库持续开源中 — 查看最新进展</span>
-          <a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="hidden sm:inline-flex underline underline-offset-4 hover:opacity-80 ml-2">GitHub →</a>
+          <span>Mojo 编译器已开源 · Mojo 1.3 与 MAX 26.8 已发布</span>
+          <a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="hidden sm:inline-flex underline underline-offset-4 hover:opacity-80 ml-2">GitHub</a>
         </div>
       </div>
 
@@ -47,8 +173,8 @@ export default function App() {
               </a>
             ))}
             <span className="w-px h-5 bg-white/10 mx-1" />
-            <a href="https://max.modular.com/" target="_blank" rel="noreferrer" className="px-3 py-1.5 text-[12px] font-semibold text-zinc-400 hover:text-white">MAX 文档 ↗</a>
-            <a href="https://mojolang.org/docs/" target="_blank" rel="noreferrer" className="px-3 py-1.5 text-[12px] font-semibold text-zinc-400 hover:text-white">Mojo 文档 ↗</a>
+            <a href="https://max.modular.com/" target="_blank" rel="noreferrer" className="px-3 py-1.5 text-[12px] font-semibold text-zinc-400 hover:text-white">MAX 文档</a>
+            <a href="https://mojolang.org/docs/" target="_blank" rel="noreferrer" className="px-3 py-1.5 text-[12px] font-semibold text-zinc-400 hover:text-white">Mojo 文档</a>
           </nav>
 
           <div className="hidden lg:flex items-center gap-2">
@@ -92,10 +218,10 @@ export default function App() {
           <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-10 items-start">
             {/* left copy */}
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 backdrop-blur px-3 py-1.5 text-[11px] font-bold tracking-widest">
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/10 bg-white/5 backdrop-blur px-3 py-1.5 text-[11px] font-bold tracking-widest">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 平台持续开源中
-                <span className="hidden sm:inline text-zinc-400 font-medium tracking-normal">· Apache 2.0 with LLVM Exception</span>
+                <span className="hidden sm:inline text-zinc-400 font-medium tracking-normal">· Mojo 1.3 · MAX 26.8</span>
               </div>
 
               <h1 className="mt-5 text-[34px] sm:text-[48px] lg:text-[56px] font-black leading-[0.92] tracking-[-0.04em]">
@@ -109,18 +235,17 @@ export default function App() {
                 <span className="inline-flex items-center gap-1 mx-1 px-1.5 py-0.5 rounded bg-[#00d9ff]/15 border border-[#00d9ff]/20 text-[#00d9ff] text-[12px] font-black tracking-widest">MAX 框架 🧑‍🚀</span>
                 与
                 <span className="inline-flex items-center gap-1 mx-1 px-1.5 py-0.5 rounded bg-[#ff3b30]/15 border border-[#ff3b30]/20 text-[#ffb4a8] text-[12px] font-black tracking-widest">Mojo 语言 🔥</span>
-                —— 从研究到生产，一套栈打通模型开发与高性能部署。
+                —— 从内核到云端，一套栈打通模型开发、Agent 负载与高性能推理。
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href="https://max.modular.com/get-started" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white text-zinc-900 px-6 py-3 text-[14px] font-black hover:bg-zinc-100 transition">
+                <a href="https://max.modular.com/get-started" target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full bg-white text-zinc-900 px-6 py-3 text-[14px] font-black hover:bg-zinc-100 transition">
                   部署 MAX 模型
-                  <span className="w-6 h-6 rounded-full bg-zinc-900 text-white grid place-items-center text-[12px]">→</span>
                 </a>
                 <a href="https://mojolang.org/docs/manual/quickstart/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 backdrop-blur px-6 py-3 text-[14px] font-bold hover:bg-white/10 transition">
                   <span className="w-2 h-2 rounded-full bg-[#ff3b30]" /> Mojo 快速入门
                 </a>
-                <a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3 text-[13px] font-semibold text-zinc-300 hover:text-white">
+                <a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border border-white/10 px-5 py-3 text-[13px] font-semibold text-zinc-300 hover:text-white">
                   查看仓库
                 </a>
               </div>
@@ -141,7 +266,7 @@ export default function App() {
               <div className="mt-6 flex flex-wrap items-center gap-3 text-[12px] text-zinc-400">
                 <span className="inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> 活跃维护</span>
                 <span className="w-px h-3 bg-white/15" />
-                <span>Apache-2.0 + LLVM 例外</span>
+                <span>Mojo：Apache-2.0 + LLVM 例外</span>
                 <span className="w-px h-3 bg-white/15" />
                 <span>社区驱动</span>
               </div>
@@ -155,64 +280,60 @@ export default function App() {
                     <div className="flex items-center gap-1.5">
                       <span className="w-3 h-3 rounded-full bg-[#ff5f56]" /><span className="w-3 h-3 rounded-full bg-[#ffbd2e]" /><span className="w-3 h-3 rounded-full bg-[#27c93f]" />
                     </div>
-                    <div className="text-[11px] font-mono text-zinc-400">max_serve.py · Mojo · Python</div>
+                    <div className="text-[11px] font-mono text-zinc-400">terminal · max serve</div>
                     <div className="hidden sm:flex items-center gap-1 text-[10px] font-bold tracking-widest text-zinc-500"><span className="w-2 h-2 rounded-full bg-emerald-400" /> 运行中</div>
                   </div>
                   <div className="grid sm:grid-cols-[1.1fr_0.9fr] gap-0">
                     <pre className="p-4 sm:p-5 text-[12px] leading-5 font-mono overflow-auto">
                       <code className="text-zinc-300">
-                        <span className="text-zinc-500"># MAX 推理服务 — 兼容 OpenAI</span>
+                        <span className="text-zinc-500"># 安装 MAX 并启动兼容 OpenAI 的服务</span>
                         {"\n"}
-                        <span className="text-[#ff7a6b]">from</span> max.serve <span className="text-[#ff7a6b]">import</span> Pipeline
+                        <span className="text-[#ff7a6b]">uv</span> add <span className="text-[#00d9ff]">"max[all]"</span>
                         {"\n"}
-                        <span className="text-[#ff7a6b]">from</span> max.pipelines <span className="text-[#ff7a6b]">import</span> TextGeneration
+                        <span className="text-[#ff7a6b]">max</span> serve --model <span className="text-[#00d9ff]">Qwen/Qwen3.8-27B</span>
                         {"\n\n"}
-                        <span className="text-[#7c3aed]">pipe</span> = TextGeneration(
-                        {"\n"}  <span className="text-[#00d9ff]">"modularai/Llama-3.1-8B"</span>
-                        {"\n"})
-                        {"\n"}
-                        <span className="text-[#7c3aed]">app</span> = Pipeline.serve(pipe, port=<span className="text-[#f59e0b]">8000</span>)
-                        {"\n"}
                         <span className="text-zinc-500"># openai.OpenAI(base_url="http://localhost:8000/v1")</span>
+                        {"\n"}
+                        <span className="text-zinc-500"># 也可在本仓库中直接运行</span>
+                        {"\n"}
+                        <span className="text-[#ff7a6b]">./bazelw</span> run //Mojo:mojo -- Mojo/examples/hello.mojo
                       </code>
                     </pre>
                     <div className="border-t sm:border-t-0 sm:border-l border-white/10 bg-gradient-to-b from-[#ff3b30]/10 to-transparent p-4">
                       <div className="text-[11px] tracking-widest font-black text-[#ffb4a8]">MOJO 亮点</div>
                       <div className="mt-1 font-mono text-[12px] leading-5 text-zinc-200">
-                        fn matmul<span className="text-zinc-500">(a: Tensor, b: Tensor)</span> -&gt; Tensor:
+                        <span className="text-[#ff7a6b]">def</span> matmul<span className="text-zinc-500">(a: Tensor, b: Tensor) -&gt; Tensor</span>:
                         <br />
                         <span className="text-zinc-500">  # 零成本抽象 · 自动向量化</span>
                         <br />
-                        <span className="text-[#ff7a6b]">  let</span> c = a * b
-                        <br />
-                        <span className="text-[#ff7a6b]">  return</span> c
+                        <span className="text-[#ff7a6b]">  return</span> a * b
                       </div>
                       <div className="mt-4 grid grid-cols-2 gap-2">
                         <div className="rounded-xl bg-white text-zinc-900 p-3">
-                          <div className="text-[10px] tracking-widest font-black text-zinc-500">吞吐</div>
-                          <div className="text-[18px] font-black">~3.2×</div>
-                          <div className="text-[11px] text-zinc-500">vs 纯 Python</div>
+                          <div className="text-[10px] tracking-widest font-black text-zinc-500">MOJO</div>
+                          <div className="text-[18px] font-black">1.3</div>
+                          <div className="text-[11px] text-zinc-500">最新稳定版</div>
                         </div>
                         <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-                          <div className="text-[10px] tracking-widest font-black text-zinc-400">延迟</div>
-                          <div className="text-[18px] font-black text-white">低至 ms</div>
-                          <div className="text-[11px] text-zinc-400">端到端优化</div>
+                          <div className="text-[10px] tracking-widest font-black text-zinc-400">MAX</div>
+                          <div className="text-[18px] font-black text-white">26.8</div>
+                          <div className="text-[11px] text-zinc-400">最新稳定版</div>
                         </div>
                       </div>
-                      <a href="https://mojolang.org/docs/" target="_blank" rel="noreferrer" className="mt-3 inline-flex w-full justify-center rounded-full bg-[#ff3b30] text-white py-2 text-[12px] font-black">查看 Mojo 文档 →</a>
+                      <a href="https://mojolang.org/install/" target="_blank" rel="noreferrer" className="mt-3 inline-flex w-full justify-center rounded-full bg-[#ff3b30] text-white py-2 text-[12px] font-black">安装 Mojo</a>
                     </div>
                   </div>
                   <div className="px-4 py-3 border-t border-white/10 flex flex-wrap gap-2 bg-white/[0.02]">
                     {[
-                      "KGEN 编译器",
-                      "stdlib",
-                      "kernels",
-                      "serve",
-                      "pipelines",
-                      "examples",
+                      "/Mojo",
+                      "/Mojo/stdlib",
+                      "/max/kernels",
+                      "/GraphCompiler",
+                      "/MLRT",
+                      "/max/python/max/serve",
                     ].map((t) => (
                       <span key={t} className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10 text-[11px] font-mono text-zinc-200">
-                        /{t}
+                        {t}
                       </span>
                     ))}
                   </div>
@@ -220,7 +341,7 @@ export default function App() {
               </div>
               <div className="mt-3 flex items-center justify-between text-[11px] text-zinc-500 px-1">
                 <span className="font-mono">modular.com · mojolang.org · max.modular.com</span>
-                <span className="hidden sm:inline-flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-white/40" /> 图片来自官方 Banner</span>
+                <span className="hidden sm:inline-flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-white/40" /> 源码来自官方仓库</span>
               </div>
               <div className="absolute -z-10 -bottom-6 -right-6 w-[320px] h-[160px] rounded-[24px] bg-gradient-to-br from-[#ff3b30] to-[#7c3aed] opacity-20 blur-[1px]" />
             </div>
@@ -238,7 +359,7 @@ export default function App() {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <a href="https://www.modular.com/" target="_blank" rel="noreferrer" className="rounded-full border border-white/15 bg-white text-zinc-900 px-4 py-2 text-xs font-bold">关于 Modular ↗</a>
+              <a href="https://www.modular.com/" target="_blank" rel="noreferrer" className="rounded-full border border-white/15 bg-white text-zinc-900 px-4 py-2 text-xs font-bold">关于 Modular</a>
               <a href="https://github.com/modular/modular/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer" className="rounded-full bg-white/10 border border-white/15 px-4 py-2 text-xs font-bold hover:bg-white/15">贡献指南</a>
             </div>
           </div>
@@ -253,7 +374,7 @@ export default function App() {
             <h2 className="mt-2 text-[28px] sm:text-[36px] font-black tracking-tight leading-none">两条路径，<span className="text-zinc-500">即刻上手</span></h2>
             <p className="mt-3 text-[14px] leading-6 text-zinc-400 max-w-[60ch]">无论你想部署大模型，还是想用 Mojo 编写高性能代码，这里都有最短路径。</p>
           </div>
-          <a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="hidden sm:inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold">查看全部文档 →</a>
+          <a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="hidden sm:inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold">查看全部文档</a>
         </div>
 
         <div className="mt-6 grid lg:grid-cols-2 gap-5">
@@ -268,19 +389,20 @@ export default function App() {
               <h3 className="mt-4 text-[20px] font-black tracking-tight">通过 MAX 部署模型</h3>
               <p className="mt-2 text-[13px] leading-6 text-zinc-300">生产级推理栈，兼容 OpenAI 接口，支持文本、视觉与多模态流水线。</p>
               <div className="mt-4 rounded-xl bg-[#0a0a0f] border border-white/10 p-3 font-mono text-[12px] leading-5 overflow-auto">
-                <div className="text-zinc-500"># 安装 MAX</div>
-                <div className="text-zinc-200">pip install max</div>
+                <div className="text-zinc-500"># 创建环境并安装 MAX</div>
+                <div className="text-zinc-200">uv init max-quickstart &amp;&amp; cd max-quickstart</div>
+                <div className="text-zinc-200">uv add "max[all]"</div>
                 <div className="text-zinc-500 mt-2"># 启动服务</div>
-                <div className="text-zinc-200">max serve --model modularai/Llama-3.1-8B</div>
+                <div className="text-zinc-200">max serve --model Qwen/Qwen3.8-27B</div>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <a href="https://max.modular.com/get-started" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white text-zinc-900 px-5 py-2.5 text-[13px] font-black">MAX 快速入门 →</a>
+                <a href="https://max.modular.com/get-started" target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full bg-white text-zinc-900 px-5 py-2.5 text-[13px] font-black">MAX 快速入门</a>
                 <a href="https://max.modular.com/" target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-[13px] font-bold">MAX 文档</a>
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] font-mono">
                 <span className="px-2 py-1 rounded bg-white/10 border border-white/10">/max/kernels</span>
                 <span className="px-2 py-1 rounded bg-white/10 border border-white/10">/max/python/max/serve</span>
-                <span className="px-2 py-1 rounded bg-white/10 border border-white/10">/max/pipelines</span>
+                <span className="px-2 py-1 rounded bg-white/10 border border-white/10">/max/python/max/pipelines</span>
               </div>
             </div>
           </div>
@@ -296,22 +418,29 @@ export default function App() {
               <h3 className="mt-4 text-[20px] font-black tracking-tight">用 Mojo 编写高性能代码</h3>
               <p className="mt-2 text-[13px] leading-6 text-zinc-300">Python 兼容语法 + 系统级性能，自动并行与向量化，适合 AI 内核与计算密集任务。</p>
               <div className="mt-4 rounded-xl bg-[#0a0a0f] border border-white/10 p-3 font-mono text-[12px] leading-5 overflow-auto">
-                <div className="text-zinc-500"># 安装 Mojo</div>
-                <div className="text-zinc-200">curl -s https://get.modular.com | sh</div>
+                <div className="text-zinc-500"># 创建环境并安装 Mojo</div>
+                <div className="text-zinc-200">uv init hello-world &amp;&amp; cd hello-world</div>
+                <div className="text-zinc-200">uv add mojo</div>
                 <div className="text-zinc-500 mt-2"># 运行</div>
-                <div className="text-zinc-200">mojo run hello.mojo</div>
+                <div className="text-zinc-200">mojo hello.mojo</div>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <a href="https://mojolang.org/docs/manual/quickstart/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#ff3b30] text-white px-5 py-2.5 text-[13px] font-black">Mojo 快速入门 →</a>
+                <a href="https://mojolang.org/docs/manual/quickstart/" target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full bg-[#ff3b30] text-white px-5 py-2.5 text-[13px] font-black">Mojo 快速入门</a>
                 <a href="https://mojolang.org/docs/" target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-[13px] font-bold">Mojo 文档</a>
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] font-mono">
-                <span className="px-2 py-1 rounded bg-white/10 border border-white/10">/KGEN</span>
-                <span className="px-2 py-1 rounded bg-white/10 border border-white/10">/mojo/stdlib</span>
-                <span className="px-2 py-1 rounded bg-white/10 border border-white/10">/mojo/examples</span>
+                <span className="px-2 py-1 rounded bg-white/10 border border-white/10">/Mojo</span>
+                <span className="px-2 py-1 rounded bg-white/10 border border-white/10">/Mojo/stdlib</span>
+                <span className="px-2 py-1 rounded bg-white/10 border border-white/10">/Mojo/examples</span>
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3 flex flex-wrap items-center gap-3 text-[12px]">
+          <span className="font-bold text-zinc-300">在仓库内试用</span>
+          <code className="font-mono text-zinc-400 overflow-auto">./bazelw run //Mojo:mojo -- Mojo/examples/hello.mojo</code>
+          <span className="text-zinc-500">需要 Bazel 与对应工具链</span>
         </div>
       </section>
 
@@ -322,7 +451,7 @@ export default function App() {
             <div>
               <div className="text-[11px] tracking-[0.18em] font-black text-zinc-400">REPOSITORY MAP · 关于本仓库</div>
               <h2 className="mt-2 text-[26px] sm:text-[32px] font-black tracking-tight">主要组件一览</h2>
-              <p className="mt-2 text-[13px] leading-6 text-zinc-400 max-w-[70ch]">我们正在持续将 Modular 平台的更多部分开源，你可以在这里找到全部内容。点击卡片直达对应目录。</p>
+              <p className="mt-2 text-[13px] leading-6 text-zinc-400 max-w-[70ch]">我们正在持续将 Modular 平台的更多部分开源，你可以在这里找到目前已开放源码的全部内容。点击卡片直达对应目录。</p>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-[11px] font-mono text-zinc-500">
               <span className="w-2 h-2 rounded-full bg-emerald-400" /> 持续开源 · 欢迎关注更新
@@ -330,56 +459,7 @@ export default function App() {
           </div>
 
           <div className="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              {
-                tag: "/KGEN",
-                title: "Mojo 编译器",
-                desc: "基于 MLIR 的下一代编译器基础设施，提供高性能代码生成与优化。",
-                href: "https://github.com/modular/modular/tree/main/KGEN",
-                accent: "from-[#ff3b30]/20 to-transparent",
-                dot: "bg-[#ff3b30]",
-              },
-              {
-                tag: "/mojo/stdlib",
-                title: "Mojo 标准库",
-                desc: "集合、算法、SIMD、并行原语等，开箱即用的高性能标准库。",
-                href: "https://github.com/modular/modular/tree/main/mojo/stdlib",
-                accent: "from-[#ff6b35]/20 to-transparent",
-                dot: "bg-[#ff6b35]",
-              },
-              {
-                tag: "/max/kernels",
-                title: "MAX 加速库",
-                desc: "为 AI 计算优化的加速内核，支撑推理与训练的高吞吐执行。",
-                href: "https://github.com/modular/modular/tree/main/max/kernels",
-                accent: "from-[#00d9ff]/20 to-transparent",
-                dot: "bg-[#00d9ff]",
-              },
-              {
-                tag: "/max/python/max/serve",
-                title: "MAX 推理服务",
-                desc: "兼容 OpenAI 的接口端点，轻松将模型暴露为生产级服务。",
-                href: "https://github.com/modular/modular/tree/main/max/python/max/serve",
-                accent: "from-[#7c3aed]/20 to-transparent",
-                dot: "bg-[#7c3aed]",
-              },
-              {
-                tag: "/max/python/max/pipelines",
-                title: "MAX 模型流水线",
-                desc: "基于 Python 的计算图，灵活编排多模态与多模型工作流。",
-                href: "https://github.com/modular/modular/tree/main/max/python/max/pipelines",
-                accent: "from-emerald-400/20 to-transparent",
-                dot: "bg-emerald-400",
-              },
-              {
-                tag: "/examples",
-                title: "代码示例",
-                desc: "覆盖 MAX 与 Mojo 的端到端示例，助你快速复现与二次开发。",
-                href: "https://github.com/modular/modular/tree/main/max/examples",
-                accent: "from-amber-400/20 to-transparent",
-                dot: "bg-amber-400",
-              },
-            ].map((c) => (
+            {COMPONENTS.map((c) => (
               <a key={c.tag} href={c.href} target="_blank" rel="noreferrer" className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-5 hover:border-white/20 hover:from-white/[0.08] transition">
                 <div className={`absolute inset-0 bg-gradient-to-b ${c.accent} opacity-60 pointer-events-none`} />
                 <div className="relative">
@@ -387,12 +467,11 @@ export default function App() {
                     <span className="inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-widest text-zinc-300">
                       <span className={`w-2 h-2 rounded-full ${c.dot}`} /> {c.tag}
                     </span>
-                    <span className="text-[11px] font-bold text-zinc-400 group-hover:text-white">↗</span>
                   </div>
                   <h3 className="mt-3 text-[16px] font-black tracking-tight text-white">{c.title}</h3>
                   <p className="mt-2 text-[13px] leading-6 text-zinc-400 group-hover:text-zinc-300">{c.desc}</p>
                   <div className="mt-4 inline-flex items-center gap-1 text-[12px] font-bold text-white">
-                    查看目录 <span className="group-hover:translate-x-0.5 transition">→</span>
+                    查看目录
                   </div>
                 </div>
               </a>
@@ -403,18 +482,19 @@ export default function App() {
             <div className="rounded-2xl border border-white/10 bg-[#0a0a0f] p-5">
               <div className="text-[11px] tracking-widest font-black text-zinc-400">目录速览</div>
               <div className="mt-3 font-mono text-[12px] leading-6 text-zinc-300">
-                <div><span className="text-zinc-500">modular/</span> KGEN <span className="text-zinc-500">— Mojo 编译器</span></div>
-                <div><span className="text-zinc-500">modular/</span> mojo/stdlib <span className="text-zinc-500">— 标准库</span></div>
+                <div><span className="text-zinc-500">modular/</span> Mojo <span className="text-zinc-500">— Mojo 编译器</span></div>
+                <div><span className="text-zinc-500">modular/</span> Mojo/stdlib <span className="text-zinc-500">— 标准库</span></div>
+                <div><span className="text-zinc-500">modular/</span> max/mojo/max/gpu <span className="text-zinc-500">— GPU 编程</span></div>
                 <div><span className="text-zinc-500">modular/</span> max/kernels <span className="text-zinc-500">— 加速库</span></div>
-                <div><span className="text-zinc-500">modular/</span> max/python/max/serve <span className="text-zinc-500">— 推理服务</span></div>
-                <div><span className="text-zinc-500">modular/</span> max/python/max/pipelines <span className="text-zinc-500">— 模型流水线</span></div>
-                <div><span className="text-zinc-500">modular/</span> max/examples + mojo/examples <span className="text-zinc-500">— 示例</span></div>
+                <div><span className="text-zinc-500">modular/</span> GraphCompiler · MLRT · max/driver <span className="text-zinc-500">— 编译器 · 运行时 · 驱动</span></div>
+                <div><span className="text-zinc-500">modular/</span> max/python/max <span className="text-zinc-500">— AI 框架 · 流水线 · 推理服务</span></div>
+                <div><span className="text-zinc-500">modular/</span> max/examples + Mojo/examples <span className="text-zinc-500">— 示例</span></div>
               </div>
             </div>
             <div className="rounded-2xl border border-[#ff3b30]/20 bg-gradient-to-br from-[#ff3b30]/15 to-[#7c3aed]/15 p-5">
               <div className="text-[12px] font-black tracking-widest text-[#ffb4a8]">开源进展</div>
-              <p className="mt-2 text-[13px] leading-6 text-zinc-200">平台正分阶段开源。Mojo 标准库、MAX 内核与流水线已开放；编译器等更多组件将陆续发布，敬请关注 Release 与 Roadmap。</p>
-              <a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="mt-4 inline-flex rounded-full bg-white text-zinc-900 px-4 py-2 text-xs font-black">在 GitHub 上关注更新 →</a>
+              <p className="mt-2 text-[13px] leading-6 text-zinc-200">Mojo 编译器已于 2026 年 8 月开源，MAX 的图编译器、运行时与驱动也已开放源码。更多组件将陆续发布，敬请关注 Release 与路线图。</p>
+              <a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="mt-4 inline-flex rounded-full bg-white text-zinc-900 px-4 py-2 text-xs font-black">在 GitHub 上关注更新</a>
             </div>
           </div>
         </div>
@@ -426,18 +506,18 @@ export default function App() {
           <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-6 sm:p-7">
             <div className="text-[11px] tracking-[0.18em] font-black text-[#00d9ff]">CONTRIBUTE · 参与贡献</div>
             <h2 className="mt-2 text-[26px] font-black tracking-tight">一起塑造下一代 AI 栈</h2>
-            <p className="mt-3 text-[13px] leading-6 text-zinc-400">我们接受对 Mojo 标准库、MAX 加速库、MAX 模型架构、代码示例与 Mojo 文档等的贡献。目前暂不接收对 Mojo 编译器的贡献。</p>
+            <p className="mt-3 text-[13px] leading-6 text-zinc-400">我们同时接受对 Mojo 与 MAX 的贡献，包括标准库、加速库、模型架构、代码示例与文档。不同领域接受的改动范围，请参阅各自的贡献领域说明。</p>
 
             <div className="mt-6 space-y-3">
               {[
-                { n: "01", t: "阅读贡献指南", d: "了解行为准则、CLA、分支与提交规范。", href: "https://github.com/modular/modular/blob/main/CONTRIBUTING.md" },
-                { n: "02", t: "选择领域", d: "stdlib / kernels / pipelines / examples / docs，挑选你擅长的方向。", href: "https://github.com/modular/modular" },
+                { n: "01", t: "阅读贡献指南", d: "Mojo 与 MAX 各有独立的贡献指南、行为准则与提交流程。", href: "https://mojolang.org/community/contributing/" },
+                { n: "02", t: "查看贡献领域", d: "了解各领域接受哪些改动，挑选你擅长的方向。", href: "https://mojolang.org/community/contributing/contribution-areas/" },
                 { n: "03", t: "提交 PR / Issue", d: "提交 Bug 报告或 PR，参与 Code Review 与社区讨论。", href: "https://github.com/modular/modular/issues/new/choose" },
               ].map((s) => (
                 <a key={s.n} href={s.href} target="_blank" rel="noreferrer" className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 hover:bg-white/[0.06] transition">
                   <div className="w-9 h-9 shrink-0 rounded-xl bg-white text-zinc-900 grid place-items-center font-black text-sm">{s.n}</div>
                   <div>
-                    <div className="text-[14px] font-black text-white">{s.t} <span className="font-normal text-zinc-400">↗</span></div>
+                    <div className="text-[14px] font-black text-white">{s.t}</div>
                     <div className="text-[12px] leading-5 text-zinc-400 mt-1">{s.d}</div>
                   </div>
                 </a>
@@ -446,7 +526,7 @@ export default function App() {
 
             <div className="mt-6 flex flex-wrap gap-2">
               <a href="https://github.com/modular/modular/tree/main/max/docs" target="_blank" rel="noreferrer" className="px-4 py-2 rounded-full border border-white/10 bg-white/5 text-xs font-bold">MAX 开发者文档</a>
-              <a href="https://github.com/modular/modular/tree/main/mojo/stdlib/docs" target="_blank" rel="noreferrer" className="px-4 py-2 rounded-full border border-white/10 bg-white/5 text-xs font-bold">Mojo stdlib 文档</a>
+              <a href="https://github.com/modular/modular/tree/main/Mojo/stdlib/docs" target="_blank" rel="noreferrer" className="px-4 py-2 rounded-full border border-white/10 bg-white/5 text-xs font-bold">Mojo stdlib 文档</a>
             </div>
           </div>
 
@@ -455,16 +535,16 @@ export default function App() {
               <h3 className="text-[14px] font-black tracking-widest">许可证</h3>
               <div className="mt-4 grid sm:grid-cols-2 gap-4">
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                  <div className="text-[11px] tracking-widest font-black text-zinc-400">仓库授权</div>
+                  <div className="text-[11px] tracking-widest font-black text-zinc-400">Mojo 授权</div>
                   <div className="mt-1 text-[14px] font-black text-white">Apache-2.0 + LLVM 例外</div>
-                  <p className="mt-2 text-[12px] leading-5 text-zinc-400">本仓库及其贡献内容基于 Apache License v2.0（附加 LLVM 例外条款）授权。</p>
-                  <a href="https://github.com/modular/modular/blob/main/LICENSE" target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-bold text-[#00d9ff] hover:underline">查看 LICENSE →</a>
+                  <p className="mt-2 text-[12px] leading-5 text-zinc-400">Mojo 及其贡献内容基于 Apache License v2.0（附加 LLVM 例外条款）授权。</p>
+                  <a href="https://github.com/modular/modular/blob/main/Licenses/APACHE_LICENSE" target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-bold text-[#00d9ff] hover:underline">查看 APACHE_LICENSE</a>
                 </div>
                 <div className="rounded-2xl border border-[#ff3b30]/20 bg-[#ff3b30]/10 p-4">
-                  <div className="text-[11px] tracking-widest font-black text-[#ffb4a8]">MAX 使用</div>
-                  <div className="mt-1 text-[14px] font-black text-white">Modular 社区许可证</div>
-                  <p className="mt-2 text-[12px] leading-5 text-zinc-300">MAX 的使用与分发基于 Modular 社区许可证授权。</p>
-                  <a href="https://www.modular.com/legal/community" target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-bold text-white hover:underline">查看社区许可证 →</a>
+                  <div className="text-[11px] tracking-widest font-black text-[#ffb4a8]">MAX 授权</div>
+                  <div className="mt-1 text-[14px] font-black text-white">MAX License</div>
+                  <p className="mt-2 text-[12px] leading-5 text-zinc-300">MAX 的部分源码与二进制分发包基于 MAX License，其余源码基于 Apache-2.0 with LLVM Exception。</p>
+                  <a href="https://github.com/modular/modular/blob/main/Licenses/MAX_LICENSE" target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-bold text-white hover:underline">查看 MAX_LICENSE</a>
                 </div>
               </div>
               <div className="mt-4 rounded-xl border border-amber-400/20 bg-amber-400/10 px-4 py-3 text-[12px] leading-5 text-amber-100">
@@ -475,7 +555,7 @@ export default function App() {
             <div className="rounded-[24px] border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.02] p-6">
               <div className="flex items-center gap-2 text-[11px] tracking-widest font-black text-zinc-400">BUG REPORT · 缺陷反馈</div>
               <p className="mt-2 text-[13px] leading-6 text-zinc-300">发现了 Bug？欢迎提交 Issue，帮助我们让平台更稳定。</p>
-              <a href="https://github.com/modular/modular/issues/new/choose" target="_blank" rel="noreferrer" className="mt-4 inline-flex rounded-full bg-[#ff3b30] text-white px-5 py-2.5 text-sm font-black">提交 Issue →</a>
+              <a href="https://github.com/modular/modular/issues/new/choose" target="_blank" rel="noreferrer" className="mt-4 inline-flex rounded-full bg-[#ff3b30] text-white px-5 py-2.5 text-sm font-black">提交 Issue</a>
             </div>
           </div>
         </div>
@@ -488,7 +568,7 @@ export default function App() {
             <div>
               <div className="text-[11px] tracking-[0.18em] font-black text-[#7c3aed]">COMMUNITY · 社区与活动</div>
               <h2 className="mt-2 text-[26px] sm:text-[32px] font-black tracking-tight">加入全球开发者社区</h2>
-              <p className="mt-2 text-[13px] leading-6 text-zinc-400">从社区成员那里获取帮助、收听社区会议，或加入本地线下聚会。</p>
+              <p className="mt-2 text-[13px] leading-6 text-zinc-400">参与方式有很多，从社区成员那里获取帮助、收听社区会议，或加入本地线下聚会。</p>
             </div>
             <div className="hidden sm:flex items-center gap-2">
               <span className="px-3 py-1.5 rounded-full bg-white text-zinc-900 text-xs font-black">Meetup · Discord · YouTube</span>
@@ -496,35 +576,21 @@ export default function App() {
           </div>
 
           <div className="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              { icon: "💬", title: "Discord", desc: "实时讨论、求助与分享", href: "https://discord.gg/modular", cta: "加入 Discord", color: "bg-[#5865F2]" },
-              { icon: "💬", title: "论坛", desc: "深度话题与长文讨论", href: "https://forum.modular.com/", cta: "访问论坛", color: "bg-zinc-800" },
-              { icon: "📅", title: "聚会小组", desc: "线下 Meetup，与同城开发者见面", href: "https://www.meetup.com/modular-meetup-group/", cta: "查看聚会", color: "bg-[#ff3b30]" },
-              { icon: "🎦", title: "社区会议", desc: "定期社区通话，了解路线图", href: "https://modul.ar/community-meeting-doc", cta: "社区通话文档", color: "bg-[#7c3aed]" },
-              { icon: "📺", title: "YouTube", desc: "会议录像、教程与发布会", href: "https://www.youtube.com/@modularinc", cta: "订阅频道", color: "bg-[#ff0000]" },
-            ].map((c) => (
+            {COMMUNITY.map((c) => (
               <a key={c.title} href={c.href} target="_blank" rel="noreferrer" className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 hover:bg-white/[0.06] hover:border-white/15 transition flex flex-col">
-                <div className={`w-10 h-10 rounded-xl ${c.color} grid place-items-center text-white text-[18px]`}>{c.icon}</div>
+                <div className={`w-10 h-10 rounded-xl ${c.color} grid place-items-center text-[18px]`}>{c.icon}</div>
                 <div className="mt-3 text-[15px] font-black text-white">{c.title}</div>
                 <div className="text-[12px] leading-5 text-zinc-400 mt-1 flex-1">{c.desc}</div>
-                <div className="mt-4 inline-flex items-center gap-1 text-[12px] font-bold text-white">{c.cta} <span className="group-hover:translate-x-0.5 transition">→</span></div>
+                <div className="mt-4 inline-flex items-center gap-1 text-[12px] font-bold text-white">{c.cta}</div>
               </a>
             ))}
-            <div className="rounded-2xl border border-[#ff3b30]/20 bg-gradient-to-br from-[#ff3b30]/15 to-amber-400/10 p-5 flex flex-col justify-center">
-              <div className="text-[12px] font-black tracking-widest text-[#ffb4a8]">即将举行的活动</div>
-              <p className="mt-2 text-[13px] leading-6 text-zinc-200">活动将发布在 Meetup 页面与 Discord 上，社区会议录像将发布在 YouTube。</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <a href="https://www.meetup.com/modular-meetup-group/" target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded-full bg-white text-zinc-900 text-xs font-black">Meetup 页面</a>
-                <a href="https://discord.gg/modular" target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-xs font-bold">Discord</a>
-              </div>
-            </div>
           </div>
 
           {/* contributors */}
           <div className="mt-6 rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-[16px] font-black tracking-tight">感谢我们的贡献者</h3>
-              <a href="https://github.com/modular/modular/graphs/contributors" target="_blank" rel="noreferrer" className="text-xs font-bold text-zinc-400 hover:text-white">在 GitHub 查看 →</a>
+              <a href="https://github.com/modular/modular/graphs/contributors" target="_blank" rel="noreferrer" className="text-xs font-bold text-zinc-400 hover:text-white">在 GitHub 查看</a>
             </div>
             <div className="mt-4 rounded-xl overflow-hidden border border-white/10 bg-white p-2">
               <img src="https://contrib.rocks/image?repo=modular/modular" alt="贡献者" className="w-full h-auto" loading="lazy" />
@@ -542,9 +608,9 @@ export default function App() {
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#ff3b30] to-[#ff6b35] grid place-items-center font-black text-white text-sm">M</div>
                 <span className="font-black tracking-tight">MODULAR</span>
-                <span className="text-[11px] tracking-widest font-bold text-zinc-500">平台中文站</span>
+                <span className="text-[11px] tracking-widest font-bold text-zinc-500">平台</span>
               </div>
-              <p className="mt-3 text-[12px] leading-6 text-zinc-400 max-w-[36ch]">本中文站基于官方 README 编译整理，仅作社区学习与导航之用。官方内容以英文文档与仓库为准。</p>
+              <p className="mt-3 text-[12px] leading-6 text-zinc-400 max-w-[36ch]">本页内容整理自 Modular 官方仓库与文档，仅作社区学习与导航之用。官方内容以仓库与官方文档为准。</p>
               <div className="mt-4 flex gap-2">
                 <a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/5 grid place-items-center hover:bg-white/10">☆</a>
                 <a href="https://discord.gg/modular" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/5 grid place-items-center hover:bg-white/10">💬</a>
@@ -563,26 +629,26 @@ export default function App() {
             <div>
               <div className="text-[11px] tracking-widest font-black text-zinc-400">官方链接</div>
               <ul className="mt-3 space-y-2 text-[13px] leading-6 text-zinc-300">
-                <li><a href="https://www.modular.com/" target="_blank" rel="noreferrer" className="hover:text-white">关于 Modular ↗</a></li>
-                <li><a href="https://max.modular.com/" target="_blank" rel="noreferrer" className="hover:text-white">MAX 文档 ↗</a></li>
-                <li><a href="https://mojolang.org/docs/" target="_blank" rel="noreferrer" className="hover:text-white">Mojo 文档 ↗</a></li>
-                <li><a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="hover:text-white">GitHub 仓库 ↗</a></li>
+                <li><a href="https://www.modular.com/" target="_blank" rel="noreferrer" className="hover:text-white">关于 Modular</a></li>
+                <li><a href="https://max.modular.com/" target="_blank" rel="noreferrer" className="hover:text-white">MAX 文档</a></li>
+                <li><a href="https://mojolang.org/docs/" target="_blank" rel="noreferrer" className="hover:text-white">Mojo 文档</a></li>
+                <li><a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="hover:text-white">GitHub 仓库</a></li>
               </ul>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
               <div className="text-[11px] tracking-widest font-black text-zinc-400">许可证</div>
-              <p className="mt-2 text-[12px] leading-5 text-zinc-400">仓库：Apache-2.0 with LLVM Exception · MAX：Modular 社区许可证</p>
+              <p className="mt-2 text-[12px] leading-5 text-zinc-400">Mojo：Apache-2.0 with LLVM Exception · MAX：MAX License（部分源码与二进制分发包）</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href="https://github.com/modular/modular/blob/main/LICENSE" target="_blank" rel="noreferrer" className="text-[11px] font-bold text-white underline underline-offset-4">LICENSE</a>
+                <a href="https://github.com/modular/modular/blob/main/Licenses/APACHE_LICENSE" target="_blank" rel="noreferrer" className="text-[11px] font-bold text-white underline underline-offset-4">APACHE_LICENSE</a>
                 <span className="text-zinc-600">·</span>
-                <a href="https://www.modular.com/legal/community" target="_blank" rel="noreferrer" className="text-[11px] font-bold text-white underline underline-offset-4">社区许可证</a>
+                <a href="https://github.com/modular/modular/blob/main/Licenses/MAX_LICENSE" target="_blank" rel="noreferrer" className="text-[11px] font-bold text-white underline underline-offset-4">MAX_LICENSE</a>
               </div>
               <p className="mt-3 text-[11px] leading-5 text-zinc-500">第三方许可证需自行核查（如 Hugging Face 模型）。</p>
             </div>
           </div>
           <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] leading-5 text-zinc-500">
-            <span>© 2026 Modular Inc. 中文站由社区维护，非官方翻译。原始内容 © Modular。</span>
-            <span className="inline-flex items-center gap-2">Built with <span className="px-2 py-0.5 rounded-full bg-white text-zinc-900 font-black text-[10px] tracking-widest">React + Vite + Tailwind</span> <span className="w-1 h-1 rounded-full bg-white/40" /> Bun</span>
+            <span>© 2026 Modular Inc. 本站由社区维护，非官方项目；原始内容版权归 Modular 所有。</span>
+            <span className="inline-flex items-center gap-2">Built with <span className="px-2 py-0.5 rounded-full bg-white text-zinc-900 font-black text-[10px] tracking-widest">React + Vite + Tailwind</span> <span className="w-1 h-1 rounded-full bg-white/40" /> pnpm</span>
           </div>
         </div>
       </footer>
