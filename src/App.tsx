@@ -590,53 +590,63 @@ export default function App() {
 
       {/* footer */}
       <footer className="border-t border-white/10 bg-[#050508]">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 py-10">
-          <div className="grid lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr] gap-8">
+        <div className="mx-auto max-w-[1280px] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:px-6 pt-10 sm:pt-12 pb-[max(2rem,env(safe-area-inset-bottom))]">
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr] lg:gap-8">
             <div>
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#ff3b30] to-[#ff6b35] grid place-items-center font-black text-white text-sm">M</div>
-                <span className="font-black tracking-tight">MODULAR</span>
+                <div className="w-9 h-9 lg:w-8 lg:h-8 rounded-lg bg-gradient-to-br from-[#ff3b30] to-[#ff6b35] grid place-items-center font-black text-white text-sm">M</div>
+                <span className="font-black tracking-tight text-[16px] lg:text-[15px]">MODULAR</span>
                 <span className="text-[11px] tracking-widest font-bold text-zinc-500">平台</span>
               </div>
-              <p className="mt-3 text-[12px] leading-6 text-zinc-400 max-w-[36ch]">本页内容整理自 Modular 官方仓库与文档，仅作社区学习与导航之用。官方内容以仓库与官方文档为准。</p>
-              <div className="mt-4 flex gap-2">
-                <a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/5 grid place-items-center hover:bg-white/10">☆</a>
-                <a href="https://discord.gg/modular" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/5 grid place-items-center hover:bg-white/10">💬</a>
-                <a href="https://www.youtube.com/@modularinc" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/5 grid place-items-center hover:bg-white/10">▶︎</a>
+              <p className="mt-4 lg:mt-3 text-[13px] lg:text-[12px] leading-6 text-zinc-400 max-w-[46ch] lg:max-w-[36ch]">本页内容整理自 Modular 官方仓库与文档，仅作社区学习与导航之用。官方内容以仓库与官方文档为准。</p>
+              <div className="mt-5 lg:mt-4 flex items-center gap-2.5 lg:gap-2">
+                <a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" aria-label="GitHub 仓库" className="w-11 h-11 lg:w-8 lg:h-8 rounded-full border border-white/10 bg-white/5 grid place-items-center text-[15px] lg:text-[13px] hover:bg-white/10 active:bg-white/15 transition">☆</a>
+                <a href="https://discord.gg/modular" target="_blank" rel="noreferrer" aria-label="Discord" className="w-11 h-11 lg:w-8 lg:h-8 rounded-full border border-white/10 bg-white/5 grid place-items-center text-[15px] lg:text-[13px] hover:bg-white/10 active:bg-white/15 transition">💬</a>
+                <a href="https://www.youtube.com/@modularinc" target="_blank" rel="noreferrer" aria-label="YouTube" className="w-11 h-11 lg:w-8 lg:h-8 rounded-full border border-white/10 bg-white/5 grid place-items-center text-[15px] lg:text-[13px] hover:bg-white/10 active:bg-white/15 transition">▶︎</a>
               </div>
             </div>
-            <div>
-              <div className="text-[11px] tracking-widest font-black text-zinc-400">快速导航</div>
-              <ul className="mt-3 space-y-2 text-[13px] leading-6 text-zinc-300">
-                <li><a href="#quickstart" className="hover:text-white">快速开始</a></li>
-                <li><a href="#components" className="hover:text-white">核心组件</a></li>
-                <li><a href="#contribute" className="hover:text-white">参与贡献</a></li>
-                <li><a href="#community" className="hover:text-white">社区与活动</a></li>
-              </ul>
+
+            <div className="grid grid-cols-2 gap-x-5 gap-y-8 lg:contents">
+              <nav aria-label="快速导航">
+                <div className="text-[11px] tracking-widest font-black text-zinc-400">快速导航</div>
+                <ul className="mt-2 lg:mt-3 divide-y divide-white/[0.06] lg:divide-y-0 lg:space-y-2 text-[13px] leading-6 text-zinc-300">
+                  <li><a href="#quickstart" className="flex min-h-11 lg:min-h-0 items-center hover:text-white">快速开始</a></li>
+                  <li><a href="#components" className="flex min-h-11 lg:min-h-0 items-center hover:text-white">核心组件</a></li>
+                  <li><a href="#contribute" className="flex min-h-11 lg:min-h-0 items-center hover:text-white">参与贡献</a></li>
+                  <li><a href="#community" className="flex min-h-11 lg:min-h-0 items-center hover:text-white">社区与活动</a></li>
+                </ul>
+              </nav>
+              <nav aria-label="官方链接">
+                <div className="text-[11px] tracking-widest font-black text-zinc-400">官方链接</div>
+                <ul className="mt-2 lg:mt-3 divide-y divide-white/[0.06] lg:divide-y-0 lg:space-y-2 text-[13px] leading-6 text-zinc-300">
+                  <li><a href="https://www.modular.com/" target="_blank" rel="noreferrer" className="flex min-h-11 lg:min-h-0 items-center hover:text-white">关于 Modular</a></li>
+                  <li><a href="https://max.modular.com/" target="_blank" rel="noreferrer" className="flex min-h-11 lg:min-h-0 items-center hover:text-white">MAX 文档</a></li>
+                  <li><a href="https://mojolang.org/docs/" target="_blank" rel="noreferrer" className="flex min-h-11 lg:min-h-0 items-center hover:text-white">Mojo 文档</a></li>
+                  <li><a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="flex min-h-11 lg:min-h-0 items-center hover:text-white">GitHub 仓库</a></li>
+                </ul>
+              </nav>
             </div>
-            <div>
-              <div className="text-[11px] tracking-widest font-black text-zinc-400">官方链接</div>
-              <ul className="mt-3 space-y-2 text-[13px] leading-6 text-zinc-300">
-                <li><a href="https://www.modular.com/" target="_blank" rel="noreferrer" className="hover:text-white">关于 Modular</a></li>
-                <li><a href="https://max.modular.com/" target="_blank" rel="noreferrer" className="hover:text-white">MAX 文档</a></li>
-                <li><a href="https://mojolang.org/docs/" target="_blank" rel="noreferrer" className="hover:text-white">Mojo 文档</a></li>
-                <li><a href="https://github.com/modular/modular" target="_blank" rel="noreferrer" className="hover:text-white">GitHub 仓库</a></li>
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
               <div className="text-[11px] tracking-widest font-black text-zinc-400">许可证</div>
               <p className="mt-2 text-[12px] leading-5 text-zinc-400">Mojo：Apache-2.0 with LLVM Exception · MAX：MAX License（部分源码与二进制分发包）</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <a href="https://github.com/modular/modular/blob/main/Licenses/APACHE_LICENSE" target="_blank" rel="noreferrer" className="text-[11px] font-bold text-white underline underline-offset-4">APACHE_LICENSE</a>
-                <span className="text-zinc-600">·</span>
-                <a href="https://github.com/modular/modular/blob/main/Licenses/MAX_LICENSE" target="_blank" rel="noreferrer" className="text-[11px] font-bold text-white underline underline-offset-4">MAX_LICENSE</a>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <a href="https://github.com/modular/modular/blob/main/Licenses/APACHE_LICENSE" target="_blank" rel="noreferrer" className="inline-flex min-h-11 lg:min-h-0 items-center rounded-full border border-white/10 bg-white/5 px-3.5 lg:border-0 lg:bg-transparent lg:px-0 text-[11px] font-bold text-white lg:underline lg:underline-offset-4">APACHE_LICENSE</a>
+                <span className="hidden lg:inline text-zinc-600">·</span>
+                <a href="https://github.com/modular/modular/blob/main/Licenses/MAX_LICENSE" target="_blank" rel="noreferrer" className="inline-flex min-h-11 lg:min-h-0 items-center rounded-full border border-white/10 bg-white/5 px-3.5 lg:border-0 lg:bg-transparent lg:px-0 text-[11px] font-bold text-white lg:underline lg:underline-offset-4">MAX_LICENSE</a>
               </div>
               <p className="mt-3 text-[11px] leading-5 text-zinc-500">第三方许可证需自行核查（如 Hugging Face 模型）。</p>
             </div>
           </div>
-          <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] leading-5 text-zinc-500">
-            <span>© 2026 Modular Inc. 本站由社区维护，非官方项目；原始内容版权归 Modular 所有。</span>
-            <span className="inline-flex items-center gap-2">Built with <span className="px-2 py-0.5 rounded-full bg-white text-zinc-900 font-black text-[10px] tracking-widest">React + Vite + Tailwind</span> <span className="w-1 h-1 rounded-full bg-white/40" /> pnpm</span>
+
+          <div className="mt-8 border-t border-white/10 pt-5 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-3">
+            <p className="text-[12px] lg:text-[11px] leading-5 text-zinc-500">© 2026 Modular Inc. 本站由社区维护，非官方项目；原始内容版权归 Modular 所有。</p>
+            <p className="mt-3 lg:mt-0 flex flex-wrap items-center gap-2 text-[12px] lg:text-[11px] leading-5 text-zinc-500">
+              Built with
+              <span className="px-2 py-0.5 rounded-full bg-white text-zinc-900 font-black text-[10px] tracking-widest">React + Vite + Tailwind</span>
+              <span className="w-1 h-1 rounded-full bg-white/40" />
+              pnpm
+            </p>
           </div>
         </div>
       </footer>
