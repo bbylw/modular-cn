@@ -585,18 +585,6 @@ export default function App() {
               </a>
             ))}
           </div>
-
-          {/* contributors */}
-          <div className="mt-6 rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-[16px] font-black tracking-tight">感谢我们的贡献者</h3>
-              <a href="https://github.com/modular/modular/graphs/contributors" target="_blank" rel="noreferrer" className="text-xs font-bold text-zinc-400 hover:text-white">在 GitHub 查看</a>
-            </div>
-            <div className="mt-4 rounded-xl overflow-hidden border border-white/10 bg-white p-2">
-              <img src="https://contrib.rocks/image?repo=modular/modular" alt="贡献者" className="w-full h-auto" loading="lazy" />
-            </div>
-            <p className="mt-3 text-[11px] leading-5 text-zinc-500">图片由 contrib.rocks 动态生成，展示本仓库的贡献者头像墙。</p>
-          </div>
         </div>
       </section>
 
